@@ -1,0 +1,522 @@
+/* ============================================
+   LAYOUT STYLES - Complete Layout System
+   ============================================ */
+
+/* ===== LAYOUT MODES ===== */
+
+/* Grid Layout (Default) */
+.layout-grid .todo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 16px;
+}
+
+/* List Layout */
+.layout-list .todo-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.layout-list .todo-card {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 15px;
+    padding: 16px 20px;
+}
+
+.layout-list .todo-card .todo-header {
+    flex: 1;
+    min-width: 200px;
+    margin-bottom: 0;
+}
+
+.layout-list .todo-card .todo-description {
+    padding-left: 0;
+    flex-basis: 100%;
+    margin-bottom: 0;
+}
+
+.layout-list .todo-card .todo-meta {
+    padding-left: 0;
+    flex-basis: 100%;
+}
+
+/* Compact Layout */
+.layout-compact .todo-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.layout-compact .todo-card {
+    padding: 10px 14px;
+    font-size: 14px;
+}
+
+.layout-compact .todo-card .todo-header {
+    margin-bottom: 0;
+}
+
+.layout-compact .todo-card .todo-description {
+    padding-left: 0;
+    font-size: 13px;
+    margin-bottom: 4px;
+}
+
+.layout-compact .todo-card .todo-meta {
+    padding-left: 0;
+    font-size: 12px;
+    gap: 12px;
+}
+
+.layout-compact .task-name {
+    font-size: 14px;
+}
+
+.layout-compact .priority-badge {
+    font-size: 10px;
+    padding: 2px 8px;
+}
+
+.layout-compact .btn-icon {
+    padding: 6px;
+    font-size: 14px;
+}
+
+/* Kanban Layout */
+.layout-kanban .todo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+    align-items: start;
+}
+
+.layout-kanban .todo-grid::before {
+    content: '📋 To Do';
+    display: block;
+    font-weight: 700;
+    font-size: 18px;
+    padding: 10px 0;
+    color: var(--text-primary);
+    grid-column: 1 / -1;
+}
+
+.layout-kanban .todo-card[data-priority="high"] {
+    border-left: 4px solid #ef4444;
+}
+
+.layout-kanban .todo-card[data-priority="medium"] {
+    border-left: 4px solid #f97316;
+}
+
+.layout-kanban .todo-card[data-priority="low"] {
+    border-left: 4px solid #10b981;
+}
+
+/* ===== CARD SIZES ===== */
+
+/* Small Cards */
+.card-small .todo-grid {
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+}
+
+.card-small .todo-card {
+    padding: 14px 16px;
+    font-size: 13px;
+}
+
+.card-small .task-name {
+    font-size: 14px;
+}
+
+.card-small .todo-description {
+    font-size: 12px;
+}
+
+.card-small .todo-meta {
+    font-size: 11px;
+    gap: 10px;
+}
+
+/* Medium Cards (Default) */
+.card-medium .todo-grid {
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+}
+
+.card-medium .todo-card {
+    padding: 22px;
+}
+
+/* Large Cards */
+.card-large .todo-grid {
+    grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+}
+
+.card-large .todo-card {
+    padding: 28px 30px;
+    font-size: 16px;
+}
+
+.card-large .task-name {
+    font-size: 18px;
+}
+
+.card-large .todo-description {
+    font-size: 15px;
+    padding-left: 44px;
+}
+
+.card-large .todo-meta {
+    font-size: 14px;
+    padding-left: 44px;
+    gap: 20px;
+}
+
+/* ===== CARD STYLES ===== */
+
+/* Modern Style (Default) */
+.style-modern .todo-card {
+    background: var(--glass);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+}
+
+.style-modern .todo-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+}
+
+.style-modern .todo-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #f97316, #8b5cf6, #06b6d4);
+    opacity: 0;
+    transition: var(--transition);
+}
+
+.style-modern .todo-card:hover::before {
+    opacity: 1;
+}
+
+/* Minimal Style */
+.style-minimal .todo-card {
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--border);
+    border-radius: 0;
+    padding: 16px 0;
+    box-shadow: none;
+}
+
+.style-minimal .todo-card:hover {
+    background: var(--glass);
+    padding-left: 16px;
+    padding-right: 16px;
+    border-radius: var(--radius-xs);
+    transform: translateX(0);
+}
+
+.style-minimal .todo-card::before {
+    display: none;
+}
+
+/* Glass Style */
+.style-glass .todo-card {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: var(--radius);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+}
+
+.style-glass .todo-card:hover {
+    background: rgba(255, 255, 255, 0.08);
+    transform: translateY(-4px);
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+/* Neumorphic Style */
+.style-neumorphic .todo-card {
+    background: var(--bg-secondary);
+    border: none;
+    border-radius: var(--radius);
+    box-shadow: 
+        20px 20px 60px rgba(0, 0, 0, 0.5),
+        -20px -20px 60px rgba(255, 255, 255, 0.02);
+}
+
+.style-neumorphic .todo-card:hover {
+    box-shadow: 
+        15px 15px 40px rgba(0, 0, 0, 0.6),
+        -15px -15px 40px rgba(255, 255, 255, 0.03);
+    transform: translateY(-2px);
+}
+
+.style-neumorphic .todo-card .todo-header .btn-icon {
+    background: var(--bg-secondary);
+    box-shadow: 
+        5px 5px 15px rgba(0, 0, 0, 0.4),
+        -5px -5px 15px rgba(255, 255, 255, 0.02);
+    border-radius: 50%;
+}
+
+.style-neumorphic .todo-card .todo-header .btn-icon:hover {
+    box-shadow: 
+        3px 3px 10px rgba(0, 0, 0, 0.5),
+        -3px -3px 10px rgba(255, 255, 255, 0.03);
+}
+
+/* ===== COMPACT MODE ===== */
+
+.compact-mode .todo-card {
+    padding: 8px 12px !important;
+    font-size: 13px !important;
+}
+
+.compact-mode .todo-card .todo-header {
+    margin-bottom: 0 !important;
+}
+
+.compact-mode .todo-card .todo-description {
+    display: none;
+}
+
+.compact-mode .todo-card .todo-meta {
+    display: none;
+}
+
+.compact-mode .task-name {
+    font-size: 13px !important;
+}
+
+.compact-mode .priority-badge {
+    font-size: 9px !important;
+    padding: 1px 6px !important;
+}
+
+.compact-mode .btn-icon {
+    padding: 4px !important;
+    font-size: 12px !important;
+}
+
+/* ===== LAYOUT CONTROLS PANEL ===== */
+
+.layout-controls {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    z-index: 999;
+}
+
+.layout-toggle {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #f97316, #ea580c);
+    border: none;
+    color: white;
+    font-size: 24px;
+    cursor: pointer;
+    box-shadow: 0 10px 30px rgba(249, 115, 22, 0.4);
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+}
+
+.layout-toggle:hover {
+    transform: scale(1.1);
+    box-shadow: 0 15px 40px rgba(249, 115, 22, 0.6);
+}
+
+.layout-panel {
+    position: fixed;
+    bottom: 100px;
+    right: 30px;
+    width: 380px;
+    max-height: 80vh;
+    overflow-y: auto;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 25px;
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
+    display: none;
+    backdrop-filter: blur(20px);
+}
+
+.layout-panel.active {
+    display: block;
+    animation: slideUp 0.3s ease;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.layout-section {
+    margin-bottom: 20px;
+}
+
+.layout-section h4 {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--text-secondary);
+    margin-bottom: 12px;
+    font-weight: 700;
+}
+
+.layout-options {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.layout-option {
+    flex: 1;
+    min-width: 60px;
+    padding: 10px 16px;
+    background: var(--glass);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xs);
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: var(--transition);
+    text-align: center;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.layout-option:hover {
+    background: var(--glass-hover);
+    border-color: rgba(249, 115, 22, 0.3);
+}
+
+.layout-option.active {
+    background: rgba(249, 115, 22, 0.15);
+    border-color: #f97316;
+    color: #f97316;
+    box-shadow: 0 5px 15px rgba(249, 115, 22, 0.2);
+}
+
+.layout-option i {
+    display: block;
+    font-size: 18px;
+    margin-bottom: 4px;
+}
+
+.toggle-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+.toggle-options label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-secondary);
+    font-size: 13px;
+    cursor: pointer;
+    padding: 8px 12px;
+    background: var(--glass);
+    border-radius: var(--radius-xs);
+    transition: var(--transition);
+}
+
+.toggle-options label:hover {
+    background: var(--glass-hover);
+}
+
+.toggle-options input[type="checkbox"] {
+    accent-color: #f97316;
+    cursor: pointer;
+}
+
+.layout-actions {
+    margin-top: 20px;
+    display: flex;
+    gap: 10px;
+}
+
+.layout-actions .btn {
+    flex: 1;
+    text-align: center;
+}
+
+/* ===== ANIMATIONS ===== */
+
+.animations-enabled .todo-card {
+    animation: fadeInUp 0.5s ease;
+}
+
+.animations-disabled .todo-card {
+    animation: none !important;
+}
+
+.animations-disabled .todo-card:hover {
+    transition: none !important;
+}
+
+/* ===== RESPONSIVE ===== */
+
+@media (max-width: 768px) {
+    .layout-panel {
+        width: 320px;
+        right: 15px;
+        bottom: 80px;
+        padding: 20px;
+    }
+    
+    .toggle-options {
+        grid-template-columns: 1fr;
+    }
+    
+    .layout-options {
+        flex-direction: column;
+    }
+    
+    .layout-option {
+        text-align: left;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+    
+    .layout-option i {
+        margin-bottom: 0;
+        font-size: 16px;
+    }
+}
+
+@media (max-width: 480px) {
+    .layout-panel {
+        width: calc(100% - 30px);
+        right: 15px;
+        bottom: 80px;
+        max-height: 70vh;
+    }
+    
+    .layout-toggle {
+        width: 50px;
+        height: 50px;
+        font-size: 20px;
+    }
+}
